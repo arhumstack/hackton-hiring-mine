@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HiringMine | AI Interview Practice — Ace Your Interview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Inter', -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background-color: #ffffff;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* ----- GLASSMORPHISM STICKY NAVBAR (FLEXBOX) - LAPTOP VIEW ----- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.92);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            color: white !important;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #4f52e0, #9b44e6);
+        }
+
+        /* ----- GRADIENT UTILS ----- */
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #cbd5e1;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        /* ----- HERO SECTION: 2-COLUMN CSS GRID (LAPTOP FOCUS) ----- */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 3rem;
+            padding: 4rem 6% 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-left h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-left p {
+            font-size: 1.2rem;
+            color: #334155;
+            margin: 1rem 0 1.8rem;
+            max-width: 90%;
+            line-height: 1.5;
+        }
+
+        .hero-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-right img {
+            width: 100%;
+            max-width: 580px;
+            border-radius: 1.5rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.25);
+            object-fit: contain;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .rating-stars {
+            background: #fef9c3;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .company-logos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .company-logos span {
+            background: #f1f5f9;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        /* ----- FEATURES SECTION (CSS GRID + hover lift 10px) ----- */
+        .features-section {
+            padding: 5rem 6%;
+            background: #fafbff;
+            text-align: center;
+        }
+
+        .section-tag {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+            color: #6366f1;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .features-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem 1.8rem;
+            border-radius: 1.5rem;
+            text-align: left;
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.04);
+            border: 1px solid #edf2f7;
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+        }
+
+        /* hover effect: lift by 10px */
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 28px 40px -16px rgba(99, 102, 241, 0.2);
+            border-color: #c7d2fe;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        /* ----- HOW IT WORKS (GRID) ----- */
+        .how-it-works {
+            padding: 5rem 6%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            width: 60px;
+            height: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* ----- STATS SECTION ----- */
+        .stats-section {
+            background: linear-gradient(135deg, #f8f4ff, #ffffff);
+            padding: 4rem 6%;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .stat-item h3 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* ----- TESTIMONIALS GRID ----- */
+        .testimonials {
+            padding: 5rem 6%;
+            background: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .testimonial-card {
+            background: #faf9fe;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid #eeeefc;
+            transition: transform 0.2s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* ----- CONTACT SECTION ----- */
+        .contact-section {
+            padding: 5rem 6%;
+            background: #fefcff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #eef2ff;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.8rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* ----- FOOTER: 3 columns ----- */
+        .footer {
+            background: #0f172a;
+            color: #cbd5e6;
+            padding: 3rem 6% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #94a3b8;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            background: #1e293b;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: #cbd5e6;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .social-icons a:hover {
+            background: #6366f1;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #1e2a3e;
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE FOR MOBILE (but laptop is primary) ===== */
+        @media (max-width: 1024px) {
+            .hero-left h1 {
+                font-size: 2.8rem;
+            }
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 5%;
+            }
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 2rem 5%;
+            }
+            .hero-left p {
+                max-width: 100%;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 1.8rem;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- STICKY NAVBAR - GLASSMORPHISM -->
+<nav class="navbar">
+    <div class="logo">HiringMine</div>
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Success</a></li>
+        <li><a href="#" class="nav-btn">Start Free</a></li>
+    </ul>
+</nav>
+
+<!-- HERO SECTION with YOUR IMAGE -->
+<div class="hero">
+    <div class="hero-left">
+        <div class="trust-badge">
+            <span class="rating-stars">⭐ 4.9/5</span>
+            <span>Trusted by 50,000+ job seekers worldwide</span>
+        </div>
+        <h1>Ace Your Next Interview with <span class="gradient-text">AI‑Powered Practice</span></h1>
+        <p>Practice with a realistic AI interviewer, get instant feedback on your communication, technical depth, and body language — and land your dream job 42% faster.</p>
+        <div style="margin: 1.5rem 0;">
+            <button class="btn-primary">Start Practicing →</button>
+            <button class="btn-outline" style="margin-left: 1rem;">Watch Demo</button>
+        </div>
+        <div class="company-logos">
+            <span>Microsoft</span> <span>Apple</span> <span>Meta</span> <span>Amazon</span> <span>Netflix</span> <span>Google</span> <span>Stripe</span>
+        </div>
+    </div>
+    <div class="hero-right">
+        <!-- Your exact image from HiringMine -->
+        <img src="https://www.hiringmine.com/assets/header-image-8ca0ce04.png" alt="HiringMine AI Interview Dashboard" onerror="this.src='https://placehold.co/600x500/6366f1/white?text=AI+Interview+Platform'">
+    </div>
+</div>
+
+<!-- FEATURES SECTION -->
+<section class="features-section">
+    <div class="section-tag">FEATURES</div>
+    <h2>Everything You Need to <span class="gradient-text">Succeed</span></h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Interviewer</h3>
+            <p>Advanced AI that adapts questions based on your role, experience level, and resume — just like a real interviewer.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Real-Time Feedback</h3>
+            <p>Instant detailed feedback on structure, depth, examples, and areas for improvement.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Skill Analytics</h3>
+            <p>Track your progress across 6 key interview skills with beautiful dashboards and insights.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Personalized Questions</h3>
+            <p>Tailored to your target role, company, and experience level — from behavioral to system design.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎤</div>
+            <h3>Speech Analysis</h3>
+            <p>AI analyzes your pace, clarity, filler words, and confidence level.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Progress Tracking</h3>
+            <p>See your readiness score improve over time with detailed session history.</p>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+    <div class="section-tag" style="text-align:center;">HOW IT WORKS</div>
+    <h2 style="text-align:center;">Three Simple Steps to <span class="gradient-text">Interview Mastery</span></h2>
+    <div class="steps-grid">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Upload Your Resume</h3>
+            <p>Upload your resume and select your target role. Our AI analyzes your experience to generate perfectly tailored questions.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Practice with AI</h3>
+            <p>Engage in a realistic interview session with our AI. Answer via voice or text, get real-time hints.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Get Detailed Report</h3>
+            <p>Receive comprehensive performance report with scores across 6 skills and personalized recommendations.</p>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item"><h3>150K+</h3><p>Interviews Conducted</p></div>
+        <div class="stat-item"><h3>42%</h3><p>Faster Job Placement</p></div>
+        <div class="stat-item"><h3>96%</h3><p>User Satisfaction</p></div>
+        <div class="stat-item"><h3>200+</h3><p>Interview Topics</p></div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+    <div class="section-tag" style="text-align:center;">SUCCESS STORIES</div>
+    <h2 style="text-align:center;">Loved by <span class="gradient-text">Job Seekers Worldwide</span></h2>
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <strong>⭐ Sarah Chen</strong><br>
+            <span style="color:#6366f1">Software Engineer at Google</span>
+            <p>"The AI interview practice was incredibly realistic. My confidence improved dramatically in just 2 weeks!"</p>
+            <small>+35% confidence score</small>
+        </div>
+        <div class="testimonial-card">
+            <strong>⭐ Michael Rodriguez</strong><br>
+            <span style="color:#6366f1">Data Scientist at Meta</span>
+            <p>"The real-time feedback helped me identify patterns. Landed my dream job after 10 sessions."</p>
+            <small>+42% overall score</small>
+        </div>
+        <div class="testimonial-card">
+            <strong>⭐ Priya Patel</strong><br>
+            <span style="color:#6366f1">Product Manager at Amazon</span>
+            <p>"The AI coach recommendations after each session were game-changing. Covered everything perfectly."</p>
+            <small>+28% technical depth</small>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION with FULL FORM -->
+<section class="contact-section">
+    <div class="contact-grid">
+        <div>
+            <div class="section-tag">📬 GET IN TOUCH</div>
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Let's talk <span class="gradient-text">Talent & AI</span></h2>
+            <p style="color: #475569; margin-bottom: 1.5rem;">Have questions, suggestions, or want to collaborate? Fill the form and our team will get back to you soon.</p>
+            <div style="margin-top: 2rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <span style="font-size: 1.8rem;">📍</span>
+                    <div><strong>Our HQ</strong><br>123 Innovation Drive, Bangalore, India</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <span style="font-size: 1.8rem;">📧</span>
+                    <div><strong>Email</strong><br>hello@hiringmine.com</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span style="font-size: 1.8rem;">📞</span>
+                    <div><strong>Phone</strong><br>+91 98765 43210</div>
+                </div>
+            </div>
+        </div>
+        <div class="contact-form">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Send us a <span class="gradient-text">message</span></h3>
+            <form id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First name *</label>
+                        <input type="text" placeholder="Alex" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last name *</label>
+                        <input type="text" placeholder="Johnson" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email address *</label>
+                    <input type="email" placeholder="alex@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone number</label>
+                    <input type="tel" placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                    <label>Inquiry type *</label>
+                    <select required>
+                        <option value="">-- Select --</option>
+                        <option>General question</option>
+                        <option>Partnership</option>
+                        <option>Technical support</option>
+                        <option>Job opportunities</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message *</label>
+                    <textarea rows="4" placeholder="Tell us about your query..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%">Send Message →</button>
+            </form>
+            <div id="formFeedback" style="margin-top: 1rem; text-align: center; font-size: 0.85rem;"></div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER with 3 columns and social icons -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>HiringMine</h4>
+            <p>Where talent meets opportunity</p>
+            <p>#ShineFromTheMine</p>
+            <p>AI-powered career ecosystem</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <p>About Us</p>
+            <p>AI Resume Checker</p>
+            <p>Mentorship Program</p>
+            <p>Jobs from the Mine</p>
+            <p>Success Stories</p>
+        </div>
+        <div class="footer-col">
+            <h4>Connect</h4>
+            <div class="social-icons">
+                <a href="#">🐦</a>
+                <a href="#">🔗</a>
+                <a href="#">📸</a>
+                <a href="#">💻</a>
+            </div>
+            <p style="margin-top: 1rem;">hello@hiringmine.com</p>
+            <p>+91 98765 43210</p>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2025 HiringMine — Bridging talent & opportunities with AI. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('formFeedback').innerHTML = '<span style="color:#16a34a;">✅ Message sent! Our team will get back to you shortly.</span>';
+        this.reset();
+        setTimeout(() => {
+            document.getElementById('formFeedback').innerHTML = '';
+        }, 5000);
+    });
+</script>
+</body>
+</html>
